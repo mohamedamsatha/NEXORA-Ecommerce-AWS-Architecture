@@ -1,64 +1,93 @@
-# NEXORA E-Commerce – AWS Cloud Infrastructure
+# NEXORA – AWS E-Commerce Architecture
+
+An AWS-based E-Commerce infrastructure project demonstrating a multi-tier cloud architecture using networking, compute, storage, database, load balancing, and content delivery services.
 
 ## Project Overview
 
-NEXORA is an e-commerce application deployed using Amazon Web Services (AWS). This project demonstrates the design and configuration of a cloud-based three-tier architecture.
+NEXORA demonstrates how AWS services can be integrated to host a static frontend, process backend API requests, store application data, and manage compute capacity.
 
-The infrastructure is designed to separate frontend delivery, application processing, and database storage.
+## Architecture Diagram
+
+![NEXORA AWS Architecture](Architecture/NEXORA-AWS-Architecture.png)
 
 ## AWS Services Used
 
-- Amazon VPC
-- Public and Private Subnets
-- Internet Gateway
-- NAT Gateway
-- Security Groups
-- Amazon EC2
-- EC2 Launch Template
-- EC2 Auto Scaling Group
-- Application Load Balancer
-- Elastic Load Balancing Target Group
-- Amazon RDS for MySQL
-- Amazon S3
-- Amazon CloudFront
-- CloudFront Origin Access Control
-- AWS Systems Manager Session Manager
+| Category | AWS Services |
+|---|---|
+| Networking | VPC, Subnets, Route Tables, Internet Gateway, NAT Gateway |
+| Compute | EC2, AMI, Launch Template |
+| Load Balancing | Application Load Balancer, Target Groups |
+| Scaling | Auto Scaling Group |
+| Storage | Amazon S3 |
+| Content Delivery | Amazon CloudFront, OAC |
+| Database | Amazon RDS MySQL |
+| Management | AWS Systems Manager |
+| Monitoring | CloudWatch, CloudTrail |
+| Cost Management | AWS Budgets |
 
-## Architecture
+## Application Request Flow
 
-1. Users access the application through Amazon CloudFront.
-2. CloudFront delivers frontend static content from a private Amazon S3 bucket.
-3. API requests are forwarded to an Application Load Balancer.
-4. The load balancer distributes requests to EC2 backend instances.
-5. EC2 instances run Nginx and the Node.js application.
-6. The backend communicates with Amazon RDS MySQL.
-7. EC2 Auto Scaling is configured to manage application instance capacity.
+1. Customer accesses the frontend through CloudFront.
+2. CloudFront retrieves static files from private S3 using OAC.
+3. API requests matching `/api/*` are forwarded to the Application Load Balancer.
+4. ALB routes requests to EC2 backend instances.
+5. Nginx forwards requests to the Node.js application.
+6. Node.js communicates with Amazon RDS MySQL.
+7. The response is returned to the customer.
 
-## Network Architecture
+## Repository Structure
 
-- Custom Amazon VPC
-- Public and private subnets
-- Internet Gateway for public connectivity
-- NAT Gateway for private instance outbound connectivity
-- Security Groups for controlled network access
+```text
+NEXORA-Ecommerce-AWS-Architecture/
+│
+├── Architecture/
+│   ├── AWS-Architecture-Overview.md
+│   ├── NEXORA-AWS-Architecture.png
+│   ├── 09-Application-Request-Flow.md
+│   └── 10-Project-Summary-and-Design-Decisions.md
+│
+├── AWS-Services/
+│   ├── 01-VPC-and-Subnets.md
+│   ├── 02-Security-Groups.md
+│   ├── 03-EC2-and-Launch-Template.md
+│   ├── 04-ALB-and-Target-Group.md
+│   ├── 05-EC2-Auto-Scaling.md
+│   ├── 06-RDS-MySQL.md
+│   ├── 07-S3-and-CloudFront.md
+│   ├── 08-Networking-and-Systems-Manager.md
+│   ├── 12-Security-Architecture-and-Best-Practices.md
+│   └── 13-Monitoring-Logging-and-Cost-Optimization.md
+│
+├── Deployment/
+│   └── 11-Deployment-and-Validation-Guide.md
+│
+└── Troubleshooting/
+    └── 14-Common-AWS-Issues.md
+```
 
-## Security
+## Key Learning Outcomes
 
-- Private S3 bucket with CloudFront Origin Access Control.
-- Database access restricted through Security Groups.
-- Backend instances placed in private subnets.
-- AWS Systems Manager Session Manager for secure instance administration.
-
-## Infrastructure Documentation
-
-Detailed AWS service configurations, architecture diagrams, deployment steps, and screenshots are provided in the respective folders.
+- AWS multi-tier architecture design.
+- VPC networking and subnet configuration.
+- EC2 deployment and reverse proxy configuration.
+- Application Load Balancer and Auto Scaling.
+- RDS MySQL integration.
+- Private S3 bucket with CloudFront OAC.
+- Systems Manager Session Manager.
+- AWS security, monitoring, and cost optimization.
 
 ## Project Status
 
-Infrastructure deployment and Auto Scaling health-check validation are ongoing.
+**Status: In Progress**
+
+Core infrastructure components have been configured. Full end-to-end validation, especially Auto Scaling instance health and automatic backend startup, is still pending.
+
+## Security Notice
+
+No passwords, private keys, database credentials, or sensitive AWS account information should be committed to this public repository.
 
 ## Author
 
-Mohammed Amsath A
-
-B.Tech – Information Technology
+**Mohammed Amsath A**  
+B.Tech – Information Technology  
+GitHub: [mohamedamsatha](https://github.com/mohamedamsatha)
