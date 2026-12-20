@@ -14,20 +14,13 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 - Website accessibility through CloudFront.
 - Frontend application interface.
 
-## 2. EC2 Launch Template
 
-![EC2 Launch Template](03-launch-template.png)
 
-**What this demonstrates:**
-- Launch Template configuration.
-- EC2 instance launch settings.
-- Configuration used by the Auto Scaling Group.
-
-## 3. Amazon CloudFront
+## 2. Amazon CloudFront
 
 ### CloudFront Origins
 
-![CloudFront Origins](04-cloudfront-origins.png)
+![CloudFront Origins](03-cloudfront-origins.png)
 
 **What this demonstrates:**
 - S3 origin for frontend delivery.
@@ -35,32 +28,32 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ### CloudFront Behaviors
 
-![CloudFront Behaviors](05-cloudfront-behaviors.png)
+![CloudFront Behaviors](04-cloudfront-behaviors.png)
 
 **What this demonstrates:**
 - Default behavior (`*`) routes requests to S3.
 - `/api/*` behavior routes API requests to ALB.
 
-## 4. EC2 Auto Scaling Group
+## 3. EC2 Auto Scaling Group
 
-![Auto Scaling Group](06-auto-scaling-group.png)
+![Auto Scaling Group](05-auto-scaling-group.png)
 
 **What this demonstrates:**
 - Auto Scaling Group configuration.
 - Desired, minimum, and maximum capacity settings.
 - Launch Template integration.
 
-## 5. Amazon RDS MySQL
+## 4. Amazon RDS MySQL
 
-![RDS Database](07-rds-database.png)
+![RDS Database](06-rds-database.png)
 
 **What this demonstrates:**
 - Amazon RDS MySQL database configuration.
 - Database layer used by the backend application.
 
-## 6. Application Load Balancer – Target Group
+## 5. Application Load Balancer – Target Group
 
-![Target Group Health](08-target-group-health.png)
+![Target Group Health](07-target-group-health.png)
 
 **What this demonstrates:**
 - Backend EC2 target registration.
@@ -69,7 +62,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 Unhealthy targets are included as troubleshooting evidence and are not represented as successful validation.
 
-## 7. Backend and Database Connectivity Test
+## 6. Backend and Database Connectivity Test
 
 **Test result:** Successful
 
@@ -86,7 +79,7 @@ The backend returned:
 - Node.js backend is responding.
 - Backend successfully communicates with Amazon RDS MySQL.
 
-![Backend and RDS Test](09-backend-rds-connectivity.png)
+![Backend and RDS Test](08-backend-rds-connectivity.png)
 
 ## 8. Nginx Reverse Proxy Health Check
 
