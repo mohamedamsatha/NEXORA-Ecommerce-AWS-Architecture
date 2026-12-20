@@ -41,3 +41,7 @@ User → CloudFront → Application Load Balancer → EC2 → Nginx → Node.js 
 ## Validation
 
 Document actual health-check and deployment status in the project validation section.
+
+## Architecture Diagram
+
+![NEXORA AWS Architecture](NEXORA-AWS-Architecture.png)
