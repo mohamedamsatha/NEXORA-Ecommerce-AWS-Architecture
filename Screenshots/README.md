@@ -45,7 +45,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ## 4. Amazon RDS MySQL
 
-![RDS Database](06-rds-database.png)
+![RDS Database](07-rds-database.png)
 
 **What this demonstrates:**
 - Amazon RDS MySQL database configuration.
@@ -53,7 +53,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ## 5. Application Load Balancer – Target Group
 
-![Target Group Health](07-target-group-health.png)
+![Target Group Health](08-target-group-health.png)
 
 **What this demonstrates:**
 - Backend EC2 target registration.
