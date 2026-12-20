@@ -16,7 +16,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ## 2. EC2 Launch Template
 
-![EC2 Launch Template](02-launch-template.png)
+![EC2 Launch Template](03-launch-template.png)
 
 **What this demonstrates:**
 - Launch Template configuration.
@@ -27,7 +27,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ### CloudFront Origins
 
-![CloudFront Origins](03-cloudfront-origins.png)
+![CloudFront Origins](04-cloudfront-origins.png)
 
 **What this demonstrates:**
 - S3 origin for frontend delivery.
@@ -35,7 +35,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ### CloudFront Behaviors
 
-![CloudFront Behaviors](04-cloudfront-behaviors.png)
+![CloudFront Behaviors](05-cloudfront-behaviors.png)
 
 **What this demonstrates:**
 - Default behavior (`*`) routes requests to S3.
@@ -43,7 +43,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ## 4. EC2 Auto Scaling Group
 
-![Auto Scaling Group](05-auto-scaling-group.png)
+![Auto Scaling Group](06-auto-scaling-group.png)
 
 **What this demonstrates:**
 - Auto Scaling Group configuration.
@@ -52,7 +52,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ## 5. Amazon RDS MySQL
 
-![RDS Database](06-rds-database.png)
+![RDS Database](07-rds-database.png)
 
 **What this demonstrates:**
 - Amazon RDS MySQL database configuration.
@@ -60,7 +60,7 @@ The NEXORA frontend is hosted using Amazon S3 and delivered through Amazon Cloud
 
 ## 6. Application Load Balancer – Target Group
 
-![Target Group Health](07-target-group-health.png)
+![Target Group Health](08-target-group-health.png)
 
 **What this demonstrates:**
 - Backend EC2 target registration.
@@ -86,7 +86,7 @@ The backend returned:
 - Node.js backend is responding.
 - Backend successfully communicates with Amazon RDS MySQL.
 
-![Backend and RDS Test](08-backend-rds-connectivity.png)
+![Backend and RDS Test](09-backend-rds-connectivity.png)
 
 ## 8. Nginx Reverse Proxy Health Check
 
